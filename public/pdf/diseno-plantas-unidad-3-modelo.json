@@ -1,0 +1,297 @@
+{
+  "nombre": "PTAR San Jerónimo – Cusco",
+  "descripcion": "Biorreactor anaerobio con biogás y filtro de biopelícula con aireación natural: compacto y de bajo consumo.",
+  "modelo": "ASM2d",
+  "T": 19.3,
+  "altitud": 3244,
+  "afluente": {
+    "Q": 83927.9,
+    "COD": 801,
+    "TKN": 35,
+    "NH4": 8,
+    "NO3": 8,
+    "TP": 22,
+    "PO4": 0,
+    "TSS": 320,
+    "ALK": 7850,
+    "DO": 0,
+    "T": 19.3,
+    "Fbs": 0.16,
+    "Fac": 0.15,
+    "Fus": 0.05,
+    "Fup": 0.13,
+    "Fzbh": 0,
+    "Fnd_s": 0.4,
+    "entrada": "ambos",
+    "DBO5": 406
+  },
+  "pretratamiento": [],
+  "reactores": [
+    {
+      "name": "Anóxico",
+      "V": 2768,
+      "mode": "none",
+      "kind": "anóxico",
+      "kla": 0,
+      "do_sp": 2
+    },
+    {
+      "name": "Aerobio 1",
+      "V": 136794,
+      "mode": "do",
+      "kind": "aerobio",
+      "kla": 0,
+      "do_sp": 2
+    },
+    {
+      "name": "Aerobio 2",
+      "V": 136794,
+      "mode": "do",
+      "kind": "aerobio",
+      "kla": 0,
+      "do_sp": 2
+    },
+    {
+      "name": "Aerobio 4",
+      "V": 136794,
+      "mode": "do",
+      "kla": 0,
+      "do_sp": 2,
+      "kind": "aerobio"
+    },
+    {
+      "name": "Aerobio 5",
+      "V": 136794,
+      "mode": "do",
+      "kla": 0,
+      "do_sp": 2,
+      "kind": "aerobio"
+    },
+    {
+      "name": "Aerobio 6",
+      "V": 136794,
+      "mode": "do",
+      "kla": 0,
+      "do_sp": 2,
+      "kind": "aerobio"
+    },
+    {
+      "name": "Aerobio 7",
+      "V": 136794,
+      "mode": "do",
+      "kla": 0,
+      "do_sp": 2,
+      "kind": "aerobio"
+    },
+    {
+      "name": "Aerobio 8",
+      "V": 136794,
+      "mode": "do",
+      "kla": 0,
+      "do_sp": 2,
+      "kind": "aerobio"
+    }
+  ],
+  "recirculaciones": [
+    {
+      "src": 1,
+      "dst": 0,
+      "Q": 423078,
+      "name": "Recirculación interna (4Q)"
+    },
+    {
+      "name": "Recirculación interna",
+      "src": 2,
+      "dst": 1,
+      "Q": 317308
+    },
+    {
+      "name": "Recirculación interna",
+      "src": 3,
+      "dst": 2,
+      "Q": 317308
+    },
+    {
+      "name": "Recirculación interna",
+      "src": 4,
+      "dst": 3,
+      "Q": 317308
+    },
+    {
+      "name": "Recirculación interna",
+      "src": 5,
+      "dst": 4,
+      "Q": 317308
+    },
+    {
+      "name": "Recirculación interna",
+      "src": 6,
+      "dst": 5,
+      "Q": 317308
+    },
+    {
+      "name": "Recirculación interna",
+      "src": 7,
+      "dst": 6,
+      "Q": 317308
+    }
+  ],
+  "Q_ras": 44108,
+  "Q_was": 75.6,
+  "srt_objetivo": 20,
+  "sedimentador": {
+    "area": 378,
+    "height": 4,
+    "n_layers": 10,
+    "feed_layer": 6,
+    "v0_max": 250,
+    "v0": 500,
+    "r_h": 0.000576,
+    "r_p": 0.00286,
+    "f_ns": 0.00228,
+    "X_t": 3000
+  },
+  "difusores": {
+    "alpha": 0.55,
+    "beta": 0.95,
+    "F": 0.9,
+    "sote_per_m": 0.06,
+    "depth": 4.5,
+    "dp_losses": 15,
+    "eff": 0.7,
+    "T_air": 20
+  },
+  "desinfeccion": {
+    "CTT_afluente": 10000000,
+    "log_secundario": 1.5,
+    "log_desinfeccion": 4
+  },
+  "pH": 7.5,
+  "parametros": {},
+  "clima": {
+    "Ta": 13.4,
+    "HR": 60,
+    "lluvia": 719,
+    "lat": 13.5
+  },
+  "caudal": {
+    "pob0": 400000,
+    "tasa": 1.9,
+    "periodo": 20,
+    "metodo": "geometrico",
+    "modo": "auto",
+    "Qman": 60,
+    "infil": 0,
+    "k2auto": true,
+    "K2": 2.4
+  },
+  "meta": {
+    "destino": "rio_cs",
+    "Qrio": 0.5,
+    "nutrientes": "auto",
+    "fondo": {
+      "DBO5": 5,
+      "DQO": 10,
+      "SST": 30,
+      "AyG": 0.5,
+      "NH3": 0.05,
+      "NOx": 0.5,
+      "NO3": 2.2,
+      "PT": 0.03,
+      "NT": 0.6,
+      "OD": 7,
+      "CTT": 500
+    },
+    "_mig": 1
+  },
+  "asistente": {
+    "pop": 582832,
+    "dotacion": 200,
+    "retorno": 0.8,
+    "T": 15,
+    "alt": 3300,
+    "areaHa": 5,
+    "energia": "estable",
+    "operacion": "capacitada",
+    "destino": "rio_cs",
+    "nutrientes": "no",
+    "entorno": "urbano",
+    "terreno": "plano",
+    "presupuesto": "medio",
+    "prioridad": "calidad"
+  },
+  "tren": {
+    "K2": 1.8,
+    "dotacion": 180,
+    "retorno": 0.8,
+    "AG": 120.9,
+    "grasa_hab": 18,
+    "rejas": {
+      "gruesa": {
+        "on": true,
+        "e": 50,
+        "t": 12
+      },
+      "media": {
+        "on": true,
+        "e": 20,
+        "t": 10
+      },
+      "fina": {
+        "on": true,
+        "e": 6,
+        "t": 8
+      },
+      "forma": "rectangular"
+    },
+    "desengrasador": true,
+    "trh_deg": 12,
+    "primario": "circular",
+    "particulas": [
+      {
+        "n": "Arenilla residual",
+        "f": 0.05,
+        "rho": 2200,
+        "d": 100
+      },
+      {
+        "n": "Sólidos orgánicos gruesos",
+        "f": 0.3,
+        "rho": 1200,
+        "d": 150
+      },
+      {
+        "n": "Flóculos orgánicos",
+        "f": 0.3,
+        "rho": 1050,
+        "d": 100
+      },
+      {
+        "n": "Finos y coloides",
+        "f": 0.35,
+        "rho": 1020,
+        "d": 10
+      }
+    ],
+    "lodo_prim": 5,
+    "digestor": false,
+    "dig_T": 35,
+    "dig_srt": 20,
+    "filtracion": true,
+    "desinfeccion": "cloro",
+    "cl_dosis": 8,
+    "cl_res": 1,
+    "cascada": true,
+    "pquim": true,
+    "pquim_r": 4,
+    "uv_dosis": 40,
+    "uvt": 65,
+    "o3_dosis": 12,
+    "paa_dosis": 3,
+    "clo2_dosis": 2,
+    "mad_n": 3,
+    "mad_t": 4
+  },
+  "Qdiseno": 83927.9,
+  "tecnologia": "uasb_fp"
+}
