@@ -1,3 +1,4 @@
+import { ponerCandado } from './candado';
 import { PROYECTOS } from './seed-data';
 import { sql } from '@vercel/postgres';
 import { cache } from 'react';
@@ -191,7 +192,19 @@ export const getCurso = cache(async function getCurso(slug: string): Promise<{ c
 
 const CLOSET = 'https://github.com/QueMsDa/closet-virtual';
 
+let candado: Promise<number> | null = null;
+/** Una vez por instancia; si falla, la página sigue funcionando y se reintenta en la próxima visita. */
+export function asegurarCandado(): Promise<number> {
+  candado ??= ponerCandado(t => sql.query(t)).catch(err => {
+    console.error('[candado]', err);
+    candado = null;
+    return 0;
+  });
+  return candado;
+}
+
 export async function getProyectos(): Promise<Proyecto[]> {
+  await asegurarCandado();
   const { rows } = await sql<Proyecto>`
     SELECT id, numero, titulo, descripcion, tech_label, url_vercel, url_github
     FROM proyectos WHERE activo = true ORDER BY numero

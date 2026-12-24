@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getCurso } from '@/lib/db';
+import { asegurarCandado, getCurso } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
@@ -10,6 +10,7 @@ export async function GET(req: NextRequest) {
     if (!data) return NextResponse.json({ ok: false, error: 'not found' }, { status: 404 });
     return NextResponse.json({
       ok: true,
+      tablas_protegidas: await asegurarCandado(),
       curso: data.curso.nombre,
       secciones: data.secciones.length,
       temas: data.secciones.reduce((n, s) => n + s.temas.length, 0),
