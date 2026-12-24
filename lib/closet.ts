@@ -155,12 +155,12 @@ export const sync = ruta(async (req, { equipo, desde, cambios }) => {
     }
     const { rows } = await q(
       `SELECT tipo, id, datos, CASE WHEN borrado THEN NULL ELSE foto END AS foto, en, borrado, seq FROM closet_datos WHERE seq > $1 AND equipo <> $2 ORDER BY seq LIMIT 40`, [desde, equipo]);
-    // Vercel limita cada respuesta a 4,5 MB.
+    // En partes de 1 MB: con datos móviles lentos, una respuesta grande se corta.
     const salen: Fila[] = [];
     let peso = 0;
     for (const r of rows) {
       peso += (typeof r.foto === 'string' ? r.foto.length : 0) + 2000;
-      if (salen.length && peso > 3_500_000) break;
+      if (salen.length && peso > 1_000_000) break;
       salen.push({ ...r, en: Number(r.en), seq: Number(r.seq) });
     }
     return { cambios: salen, mas: salen.length < rows.length || rows.length === 40 };
