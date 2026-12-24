@@ -143,8 +143,32 @@ function valido(x: unknown): x is Cambio {
     (c.foto == null || (typeof c.foto === 'string' && c.foto.length < 3_000_000 && /^data:image\/(jpeg|png|webp);base64,/.test(c.foto)));
 }
 
-export const sync = ruta(async (req, { equipo, desde, cambios }) => {
-  if (!corto(equipo) || !Number.isSafeInteger(desde) || !Array.isArray(cambios) || cambios.length > 100 || !cambios.every(valido)) throw new Falla(400, 'datos_invalidos');
+/**
+ * Avatar (medidas y cara). Va aparte de `cambios` para no confundir a las versiones anteriores de la app. El equipo
+ * dice qué versión tiene (`en`) y si tiene cara; recibe la guardada solo cuando le falta algo o la suya es más vieja.
+ */
+type Perfil = { en: number; cara: boolean; datos?: Record<string, unknown>; foto?: string | null };
+function perfilValido(x: unknown): x is Perfil {
+  const p = x as Partial<Perfil> | null;
+  if (!p || typeof p !== 'object' || !Number.isSafeInteger(p.en) || typeof p.cara !== 'boolean') return false;
+  if (p.datos === undefined) return p.foto == null;
+  const d = p.datos;
+  return !!d && ['alto', 'peso', 'panza'].every(k => Number.isFinite(d[k])) && /^#[0-9a-f]{6}$/i.test(String(d.piel)) && typeof d.dentro === 'boolean' && Object.keys(d).length === 5 &&
+    (p.foto == null || (typeof p.foto === 'string' && p.foto.length < 1_500_000 && /^data:image\/(jpeg|png|webp);base64,/.test(p.foto)));
+}
+async function guardarPerfil(q: Q, p: Perfil, equipo: string) {
+  let entro = true;
+  // Sin cara no se borra la que ya había: ese equipo solo cambió las medidas.
+  if (p.datos) entro = (await q(
+    `INSERT INTO closet_datos AS d (tipo, id, datos, foto, en, borrado, equipo, seq) VALUES ('perfil', 'avatar', $1::jsonb, $2, $3, false, $4, nextval('closet_seq'))
+     ON CONFLICT (tipo, id) DO UPDATE SET datos = excluded.datos, foto = COALESCE(excluded.foto, d.foto), en = excluded.en, equipo = excluded.equipo, seq = excluded.seq
+     WHERE excluded.en > d.en RETURNING 1`, [JSON.stringify(p.datos), p.foto ?? null, p.en, equipo])).rows.length > 0;
+  const g = (await q(`SELECT datos, foto, en FROM closet_datos WHERE tipo = 'perfil' AND id = 'avatar'`)).rows[0];
+  return g && (!entro || Number(g.en) > p.en || (!p.cara && g.foto)) ? { datos: g.datos, foto: g.foto, en: Number(g.en) } : null;
+}
+
+export const sync = ruta(async (req, { equipo, desde, cambios, avatar }) => {
+  if (!corto(equipo) || !Number.isSafeInteger(desde) || !Array.isArray(cambios) || cambios.length > 100 || !cambios.every(valido) || (avatar !== undefined && !perfilValido(avatar))) throw new Falla(400, 'datos_invalidos');
   const lista: Cambio[] = cambios;
   return tx(async q => {
     const token = /^Bearer (.+)$/.exec(req.headers.get('authorization') ?? '')?.[1];
@@ -156,14 +180,15 @@ export const sync = ruta(async (req, { equipo, desde, cambios }) => {
        ON CONFLICT (tipo, id) DO UPDATE SET datos = CASE WHEN excluded.borrado THEN d.datos ELSE excluded.datos END, foto = COALESCE(excluded.foto, d.foto),
          en = excluded.en, borrado = excluded.borrado, equipo = excluded.equipo, seq = excluded.seq WHERE excluded.en >= d.en`,
       [c.tipo, c.id, JSON.stringify(c.datos), c.foto ?? null, c.en, c.borrado, equipo]);
-    if (lista.some(c => !c.borrado)) {
+    const perfil = avatar === undefined ? undefined : await guardarPerfil(q, avatar as Perfil, equipo);
+    if (lista.some(c => !c.borrado) || (avatar as Perfil | undefined)?.datos) {
       await q('UPDATE closet_datos SET foto = NULL WHERE borrado AND foto IS NOT NULL AND en < $1', [Date.now() - 30 * 86_400_000]);
       const u = (await q('SELECT COALESCE(sum(pg_column_size(foto)), 0) AS bytes, count(*) AS filas FROM closet_datos')).rows[0];
       // Lanzar deshace la transacción: lo nuevo queda en el equipo y lo ya guardado no cambia.
       if (Number(u.bytes) > LIMITE.bytes || Number(u.filas) > LIMITE.filas) throw new Falla(507, 'llena');
     }
     const { rows } = await q(
-      `SELECT tipo, id, datos, CASE WHEN borrado THEN NULL ELSE foto END AS foto, en, borrado, seq FROM closet_datos WHERE seq > $1 AND equipo <> $2 ORDER BY seq LIMIT 40`, [desde, equipo]);
+      `SELECT tipo, id, datos, CASE WHEN borrado THEN NULL ELSE foto END AS foto, en, borrado, seq FROM closet_datos WHERE seq > $1 AND equipo <> $2 AND tipo IN ('items', 'outfits') ORDER BY seq LIMIT 40`, [desde, equipo]);
     // En partes de 1 MB: con datos móviles lentos, una respuesta grande se corta.
     const salen: Fila[] = [];
     let peso = 0;
@@ -172,6 +197,6 @@ export const sync = ruta(async (req, { equipo, desde, cambios }) => {
       if (salen.length && peso > 1_000_000) break;
       salen.push({ ...r, en: Number(r.en), seq: Number(r.seq) });
     }
-    return { cambios: salen, mas: salen.length < rows.length || rows.length === 40 };
+    return { cambios: salen, mas: salen.length < rows.length || rows.length === 40, ...(perfil !== undefined && { avatar: perfil }) };
   });
 });
