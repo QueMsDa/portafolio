@@ -1,3 +1,4 @@
+import { PROYECTOS } from './seed-data';
 import { sql } from '@vercel/postgres';
 import { cache } from 'react';
 
@@ -188,10 +189,16 @@ export const getCurso = cache(async function getCurso(slug: string): Promise<{ c
   return { curso, secciones };
 });
 
+const CLOSET = 'https://github.com/QueMsDa/closet-virtual';
+
 export async function getProyectos(): Promise<Proyecto[]> {
   const { rows } = await sql<Proyecto>`
     SELECT id, numero, titulo, descripcion, tech_label, url_vercel, url_github
     FROM proyectos WHERE activo = true ORDER BY numero
   `;
-  return rows;
+  // Mi Closet se rehízo: su ficha sale del código y no del texto antiguo guardado en la base.
+  const closet = PROYECTOS.find(p => p.url_github === CLOSET);
+  return rows.map(p => (closet && p.url_github === CLOSET
+    ? { ...p, titulo: closet.titulo, descripcion: closet.descripcion, tech_label: closet.tech_label }
+    : p));
 }

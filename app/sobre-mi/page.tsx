@@ -68,7 +68,7 @@ export default function SobreMi() {
             Paralelamente, me dedico al desarrollo web full-stack: construyo aplicaciones con Next.js, TypeScript y SQL
             que resuelven problemas concretos. Entre mis proyectos figuran una app de dispersión de contaminantes con
             modelado gaussiano en tiempo real, un sistema de análisis de cromatogramas sin IA externa y un closet virtual
-            con gestión de outfits.
+            que funciona sin internet y sugiere qué ponerse según el clima.
           </p>
           <p>
             Nací en Perú y vivo en Cusco, pero viví unos años en Argentina y eso me dio una perspectiva doble — técnica y territorial — que llevo a

@@ -13,8 +13,8 @@ export const PROYECTOS = [
   },
   {
     numero: 3, titulo: 'Mi Closet — Closet Virtual',
-    descripcion: 'App web full-stack para gestionar un armario virtual. Subí fotos de tu ropa, filtrá por categoría, marcá favoritos, registrá cuántas veces usaste cada prenda y armá outfits combinando prendas. Usa Vercel Postgres (SQL) para los datos y Vercel Blob para las imágenes.',
-    tech_label: 'Proyecto 3 · Next.js · TypeScript · SQL',
+    descripcion: 'App instalable en celular y PC para organizar tu ropa, que funciona sin internet. Agrega varias fotos a la vez y detecta el color de cada prenda; arma outfits, marca favoritas y ropa en lavado. Con internet consulta el pronóstico y sugiere qué ponerte hoy o toda la semana según el clima, la ocasión y la combinación de colores. Las fotos se guardan en tu propio dispositivo.',
+    tech_label: 'Proyecto 3 · Next.js · TypeScript · PWA',
     url_vercel: 'https://mi-closet.vercel.app', url_github: 'https://github.com/QueMsDa/closet-virtual',
   },
   {
