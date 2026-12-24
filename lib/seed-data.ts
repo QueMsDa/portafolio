@@ -3,13 +3,13 @@ export const PROYECTOS = [
     numero: 1, titulo: 'Calculadora de Promedio',
     descripcion: 'Herramienta web para el cálculo de promedio ponderado de notas académicas. Permite ingresar calificaciones con distintos pesos y obtener el promedio final de forma inmediata. Desarrollada con HTML, CSS y JavaScript puro.',
     tech_label: 'Proyecto 1 · JavaScript',
-    url_vercel: 'https://calculadora-de-promedio-kappa.vercel.app/', url_github: null,
+    url_vercel: 'https://calculadora-promedio.vercel.app', url_github: 'https://github.com/QueMsDa/calculadora-promedio',
   },
   {
     numero: 2, titulo: 'Convertidor de Temperatura',
     descripcion: 'Aplicación web para convertir entre unidades de temperatura: Celsius, Fahrenheit y Kelvin. Interfaz limpia y cálculo instantáneo. Útil para ejercicios de termodinámica y balance de energía en ingeniería ambiental.',
     tech_label: 'Proyecto 2 · JavaScript',
-    url_vercel: 'https://convertidor-de-temperatura-seven.vercel.app/', url_github: null,
+    url_vercel: 'https://convertidor-temperatura-chi.vercel.app', url_github: 'https://github.com/QueMsDa/convertidor-temperatura',
   },
   {
     numero: 3, titulo: 'Mi Closet — Closet Virtual',

@@ -2,7 +2,19 @@ import { NextResponse } from 'next/server';
 import { initDB, sql } from '@/lib/db';
 import { PROYECTOS, CURSOS } from '@/lib/seed-data';
 
+// Borra y recarga TODA la base. Desactivada: solo funciona si se define PERMITIR_SEED=si
+// a propósito, y nunca en Vercel.
+const activa = () => process.env.PERMITIR_SEED === 'si' && !process.env.VERCEL;
+const noExiste = () => NextResponse.json({ error: 'No encontrado' }, { status: 404 });
+
+export const dynamic = 'force-dynamic';
+
+export function GET() {
+  return noExiste();
+}
+
 export async function POST() {
+  if (!activa()) return noExiste();
   try {
     await initDB();
 
