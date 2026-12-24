@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server';
 import { initDB, sql } from '@/lib/db';
 
-const ADMIN_KEY = 'ptar-unidad3-2026';
+// Reescribe la Unidad 3 en la base. Ya se aplicó; queda desactivada: solo funciona si se define
+// PERMITIR_SEED=si a propósito, y nunca en Vercel.
+const activa = () => process.env.PERMITIR_SEED === 'si' && !process.env.VERCEL;
+const noExiste = () => NextResponse.json({ error: 'No encontrado' }, { status: 404 });
+
+export const dynamic = 'force-dynamic';
 
 type Doc = { nombre: string; url: string; disponible: boolean };
 
@@ -158,19 +163,12 @@ async function aplicar() {
   });
 }
 
-export async function GET(req: Request) {
-  const key = new URL(req.url).searchParams.get('key');
-  if (key !== ADMIN_KEY) {
-    return NextResponse.json({ ok: false, error: 'No autorizado.' }, { status: 401 });
-  }
-  return NextResponse.json({ ok: true, ready: true, mensaje: 'Ruta lista. Usa POST para aplicar.' });
+export function GET() {
+  return noExiste();
 }
 
-export async function POST(req: Request) {
-  const key = new URL(req.url).searchParams.get('key');
-  if (key !== ADMIN_KEY) {
-    return NextResponse.json({ ok: false, error: 'No autorizado.' }, { status: 401 });
-  }
+export async function POST() {
+  if (!activa()) return noExiste();
 
   try {
     return await aplicar();
