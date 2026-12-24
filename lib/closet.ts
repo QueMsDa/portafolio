@@ -95,7 +95,7 @@ const ruta = (f: (req: Request, b: Cuerpo) => Promise<unknown>) => async (req: R
   }
 };
 
-export const cuenta = ruta(async (_req, { accion, clave }) => {
+export const cuenta = ruta(async (req, { accion, clave, cerrar }) => {
   if (accion === 'estado') return { cuenta: await tx(async q => (await q('SELECT 1 FROM closet_cuenta')).rows.length > 0) };
   if (typeof clave !== 'string' || clave.length < 8 || clave.length > 200) throw new Falla(400, 'clave_corta');
 
@@ -122,6 +122,15 @@ export const cuenta = ruta(async (_req, { accion, clave }) => {
     if (!r) throw new Falla(401, 'clave_incorrecta');
     return r;
   }
+  // Desde un equipo ya conectado, sin la clave anterior: es la salida si se olvida.
+  if (accion === 'cambiar') return tx(async q => {
+    const token = req.headers.get('authorization')?.replace(/^Bearer /, '') ?? '';
+    if (!(await q('SELECT 1 FROM closet_sesiones WHERE hash = $1', [hash(token)])).rows.length) throw new Falla(401, 'sin_sesion');
+    const sal = randomBytes(16).toString('hex');
+    await q('UPDATE closet_cuenta SET sal = $1, clave = $2, fallos = 0, bloqueo = NULL', [sal, await cifrar(clave, sal)]);
+    if (cerrar === true) await q('DELETE FROM closet_sesiones WHERE hash <> $1', [hash(token)]);
+    return { ok: true };
+  });
   throw new Falla(400, 'datos_invalidos');
 });
 
