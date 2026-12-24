@@ -13,8 +13,8 @@ export const PROYECTOS = [
   },
   {
     numero: 3, titulo: 'Mi Closet — Closet Virtual',
-    descripcion: 'App instalable en celular y PC para organizar tu ropa, que funciona sin internet. Agrega varias fotos a la vez y detecta el color de cada prenda; arma outfits, marca favoritas y ropa en lavado. Con internet consulta el pronóstico y sugiere qué ponerte hoy o toda la semana según el clima, la ocasión y la combinación de colores. Las fotos se guardan en tu propio dispositivo.',
-    tech_label: 'Proyecto 3 · Next.js · TypeScript · PWA',
+    descripcion: 'App instalable en celular y PC para organizar tu ropa, que funciona sin internet. Agrega varias fotos a la vez, detecta cada prenda, le quita el fondo en el mismo equipo y reconoce su color; arma outfits, marca favoritas y ropa en lavado. Con internet consulta el pronóstico y sugiere qué ponerte hoy o toda la semana según el clima, la ocasión y la combinación de colores. Sincroniza el celular y la PC con una nube privada protegida con clave.',
+    tech_label: 'Proyecto 3 · Next.js · TypeScript · PWA · SQL · ONNX',
     url_vercel: 'https://mi-closet.vercel.app', url_github: 'https://github.com/QueMsDa/closet-virtual',
   },
   {
