@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Sobre mí' };
 
 const CHIPS = [
   'Ing. Ambiental', 'Sostenibilidad', 'Cambio Climático',
-  'ArcGIS', 'HEC-HMS', 'HTML/CSS', 'JavaScript', 'React', 'Next.js',
+  'Educación ambiental', 'ArcGIS', 'QGIS', 'HEC-HMS', 'HTML/CSS', 'JavaScript', 'React', 'Next.js',
   'Inglés', 'Cusco · Perú',
 ];
 
@@ -20,10 +20,12 @@ const CURSOS = [
 ];
 
 const GALLERY = [
-  { src: '/assets/foto-perfil.jpg',          alt: 'Karsten perfil' },
   { src: '/assets/yo de viaje .jpg',         alt: 'Karsten de viaje' },
   { src: '/assets/disparando.jpg',           alt: 'Karsten en práctica' },
-  { src: '/assets/20260317_110410.png',      alt: 'Karsten campo' },
+  { src: '/assets/topografia-2024.jpg',      alt: 'Karsten en una práctica de topografía' },
+  { src: '/assets/reciclaton-uac-2024.jpg',  alt: 'Karsten en una campaña de reciclaje en la UAC' },
+  { src: '/assets/exposicion-2026.jpg',      alt: 'Karsten exponiendo en clase' },
+  { src: '/assets/educca-oficina-2026.jpg',  alt: 'Karsten durante sus prácticas en EDUCCA' },
   { src: '/assets/campo-1.jpg',              alt: 'Karsten en trabajo de campo con megáfono' },
   { src: '/assets/campo-2.jpg',              alt: 'Karsten en trabajo de campo en San Sebastián' },
 ];
@@ -40,7 +42,7 @@ export default function SobreMi() {
       <div className="profile-wrap">
         <div>
           <Image
-            src="/assets/foto-perfil.jpg"
+            src="/assets/foto-perfil-2026.jpg"
             alt="Karsten García Palomino"
             width={240} height={240}
             className="profile-photo"
@@ -49,9 +51,18 @@ export default function SobreMi() {
         </div>
         <div className="profile-bio">
           <p>
-            Soy estudiante de Ingeniería Ambiental en la Universidad Andina del Cusco (UAC), cursando el 8.º semestre.
+            Soy estudiante de Ingeniería Ambiental en la Universidad Andina del Cusco (UAC).
             Mi trabajo se orienta a la gestión de recursos hídricos, el modelamiento hidrológico con HEC-HMS y la
             elaboración de cartografía ambiental con ArcGIS, siempre con foco en la sostenibilidad del territorio andino.
+          </p>
+          <p>
+            Entre agosto y diciembre de 2026 hice mis prácticas preprofesionales en la Municipalidad Distrital de San
+            Sebastián, en el Programa Municipal EDUCCA: capacitación en colegios, biohuertos, reciclaje y recuperación de
+            puntos críticos de residuos sólidos.
+          </p>
+          <p>
+            Mi proyecto de tesis analiza la ocupación de la faja marginal del río Huatanay en San Sebastián, Cusco, entre
+            2004 y 2024, y su relación con los riesgos geológicos e hidrometeorológicos documentados.
           </p>
           <p>
             Paralelamente, me dedico al desarrollo web full-stack: construyo aplicaciones con Next.js, TypeScript y SQL
@@ -73,7 +84,7 @@ export default function SobreMi() {
 
           <div className="section-head">
             <p className="section-head__label">Portafolios académicos</p>
-            <h2 className="section-head__title" style={{ fontSize: '1.4rem' }}>Cursos del semestre</h2>
+            <h2 className="section-head__title" style={{ fontSize: '1.4rem' }}>Cursos del portafolio</h2>
           </div>
           <div className="courses-grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(200px,1fr))' }}>
             {CURSOS.map(c => (

@@ -144,7 +144,7 @@ img { max-width: 100%; display: block; }
   font-size: 1.1rem; color: var(--quill); margin-bottom: 1.5rem;
 }
 .hero-home__photo {
-  width: 220px; flex-shrink: 0;
+  width: 220px; height: auto; flex-shrink: 0;
   border-radius: 50%;
   border: 3px solid var(--border-em);
   box-shadow: var(--shadow-md);
@@ -320,7 +320,7 @@ img { max-width: 100%; display: block; }
   display: grid; grid-template-columns: 240px 1fr; gap: 3rem; align-items: start;
 }
 .profile-photo {
-  width: 100%; aspect-ratio: 1;
+  width: 100%; height: auto; aspect-ratio: 1;
   border-radius: 50%;
   border: 3px solid var(--border-em);
   object-fit: cover;
@@ -339,7 +339,7 @@ img { max-width: 100%; display: block; }
   gap: .75rem; margin-top: 1.5rem;
 }
 .gallery-grid img {
-  width: 100%; aspect-ratio: 1; object-fit: cover;
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
   border-radius: var(--r-lg); border: 1px solid var(--border);
 }
 @media (max-width: 720px) {

@@ -31,7 +31,7 @@ export default function Home() {
           </div>
         </div>
         <Image
-          src="/assets/foto-perfil.jpg"
+          src="/assets/foto-perfil-2026.jpg"
           alt="Foto de Karsten García Palomino"
           width={220} height={220}
           className="hero-home__photo"
@@ -43,7 +43,7 @@ export default function Home() {
       <div className="data-row">
         <div className="data-row__inner">
           {[
-            { value: '4', label: 'Apps web' },
+            { value: '7', label: 'Apps' },
             { value: 'ArcGIS', label: 'GIS' },
             { value: 'HEC-HMS', label: 'Modelamiento' },
             { value: 'Cusco', label: 'Perú' },

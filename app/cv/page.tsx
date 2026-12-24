@@ -42,6 +42,7 @@ const FORMACION = [
 ];
 
 const EXPERIENCIA = [
+  { titulo: 'Practicante preprofesional (Servicio Social Universitario)', org: 'Municipalidad Distrital de San Sebastián — Gerencia de Gestión del Medio Ambiente, Programa Municipal EDUCCA', periodo: 'ago. 2026 — dic. 2026', desc: 'Capacitación a Promotores Ambientales Escolares, brigadieres y docentes. Implementación de biohuertos y jardines verticales. Sensibilización y acopio de aceite vegetal usado, RAEE y aserrín. Recuperación de puntos críticos de residuos sólidos y ejecución del Ecocine Ambiental.' },
   { titulo: 'Desarrollador Web Full-Stack', org: 'Proyectos personales', periodo: '2023 — presente', desc: 'Diseño y desarrollo de aplicaciones web con Next.js, TypeScript, Vercel Postgres y Vercel Blob.' },
   { titulo: 'Emprendedor', org: 'Autoempleo', periodo: '2021 — 2023', desc: 'Gestión de emprendimiento de servicios. Desarrollo de habilidades comerciales, logísticas y de atención al cliente.' },
   { titulo: 'Bartender', org: 'Hostelería — Cusco', periodo: '2021 — 2022', desc: 'Servicio en bares de la ciudad del Cusco. Trabajo en equipo en entornos de alta demanda.' },
@@ -51,6 +52,7 @@ const EXPERIENCIA = [
 const COMPETENCIAS = [
   { titulo: 'Herramientas SIG', items: 'ArcGIS, QGIS, análisis espacial, cartografía temática' },
   { titulo: 'Modelamiento Ambiental', items: 'HEC-HMS, modelado hidrológico, dispersión gaussiana' },
+  { titulo: 'Educación Ambiental', items: 'Talleres escolares, campañas de sensibilización, gestión de residuos sólidos' },
   { titulo: 'Desarrollo Web', items: 'Next.js, React, TypeScript, SQL, Vercel, Git' },
   { titulo: 'Idiomas', items: 'Español (nativo) · Inglés (intermedio-avanzado)' },
 ];
@@ -103,7 +105,8 @@ export default function CV() {
           <h3 className="cv-section__title">Perfil profesional</h3>
           <p style={{ color: 'var(--quill)', lineHeight: 1.7 }}>
             Estudiante de Ingeniería Ambiental con énfasis en gestión de recursos hídricos, modelamiento con
-            HEC-HMS y cartografía ambiental con ArcGIS. Desarrollador web full-stack con experiencia en Next.js,
+            HEC-HMS y cartografía ambiental con ArcGIS y QGIS. Con experiencia práctica en educación ambiental y
+            gestión de residuos sólidos en el Programa Municipal EDUCCA de San Sebastián. Desarrollador web full-stack con experiencia en Next.js,
             TypeScript y bases de datos SQL. Capacidad para integrar análisis ambiental con herramientas digitales
             para la toma de decisiones sostenibles. Bilingüe (español-inglés), con experiencia de trabajo en
             Argentina y Perú.

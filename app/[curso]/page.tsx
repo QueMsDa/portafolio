@@ -75,7 +75,7 @@ export default async function CursoPage({ params }: Props) {
   return (
     <>
       <header className="page-hero">
-        <p className="page-hero__eyebrow">{curso.eyebrow}</p>
+        <p className="page-hero__eyebrow">{curso.eyebrow.replace(/ · \d+\.º semestre/i, '').replace(/(20\d\d)-I+/, '$1')}</p>
         <h1 className="page-hero__title">{curso.nombre}</h1>
         <p className="page-hero__lead">{curso.lead}</p>
       </header>

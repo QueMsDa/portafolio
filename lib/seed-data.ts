@@ -340,7 +340,7 @@ export const CURSOS = [
   },
   {
     slug: 'monitoreo-ambiental', nombre: 'Monitoreo Ambiental', icon: '◑', tiene_unidades: true, orden: 3,
-    eyebrow: 'Portafolio de Curso · UAC · 8.º Semestre',
+    eyebrow: 'Portafolio de Curso · UAC',
     lead: 'Fundamentos, protocolos y normativa peruana para el monitoreo de la calidad ambiental del agua, aire, ruido y suelo. Docente: Mg. Fiorella E. Díaz Roca.',
     secciones: [
       {
@@ -491,7 +491,7 @@ export const CURSOS = [
   },
   {
     slug: 'diseno-plantas', nombre: 'Diseño de Plantas', icon: '◈', tiene_unidades: true, orden: 6,
-    eyebrow: 'Ing. Ambiental · UAC 2026-II',
+    eyebrow: 'Ing. Ambiental · UAC 2026',
     lead: 'Pretratamiento, tratamiento primario, secundario (UASB y MBBR), tratamiento terciario y desinfección del efluente.',
     secciones: [
       {
