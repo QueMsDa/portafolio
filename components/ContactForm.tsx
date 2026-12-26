@@ -34,11 +34,11 @@ export default function ContactForm() {
     <form className="contact-form" onSubmit={handleSubmit}>
       <div className="form-group">
         <label htmlFor="cf-nombre">Nombre</label>
-        <input id="cf-nombre" type="text" value={form.nombre} onChange={set('nombre')} required placeholder="Tu nombre" />
+        <input id="cf-nombre" type="text" value={form.nombre} onChange={set('nombre')} required maxLength={120} placeholder="Tu nombre" />
       </div>
       <div className="form-group">
         <label htmlFor="cf-email">Email</label>
-        <input id="cf-email" type="email" value={form.email} onChange={set('email')} required placeholder="tu@email.com" />
+        <input id="cf-email" type="email" value={form.email} onChange={set('email')} required maxLength={254} placeholder="tu@email.com" />
       </div>
       <div className="form-group">
         <label htmlFor="cf-asunto">Asunto</label>
@@ -52,7 +52,7 @@ export default function ContactForm() {
       </div>
       <div className="form-group">
         <label htmlFor="cf-mensaje">Mensaje</label>
-        <textarea id="cf-mensaje" value={form.mensaje} onChange={set('mensaje')} required placeholder="¿En qué puedo ayudarte?" />
+        <textarea id="cf-mensaje" value={form.mensaje} onChange={set('mensaje')} required maxLength={5000} placeholder="¿En qué puedo ayudarte?" />
       </div>
       <button type="submit" className="btn-submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}

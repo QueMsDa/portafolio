@@ -17,8 +17,8 @@ export async function GET(req: NextRequest) {
       docs: data.secciones.reduce((n, s) => n + s.temas.reduce((m, t) => m + t.documentos.length, 0), 0),
     });
   } catch (err: unknown) {
-    const msg = err instanceof Error ? err.message : String(err);
-    const stack = err instanceof Error ? err.stack : '';
-    return NextResponse.json({ ok: false, error: msg, stack }, { status: 500 });
+    // El detalle queda en el registro del servidor: esta ruta es pública.
+    console.error('[debug]', err);
+    return NextResponse.json({ ok: false, error: 'La base no responde' }, { status: 500 });
   }
 }

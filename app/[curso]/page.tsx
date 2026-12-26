@@ -61,10 +61,10 @@ export default async function CursoPage({ params }: Props) {
   } catch (err) {
     console.error('[CursoPage] getCurso error:', err);
     return (
-      <div style={{ padding: '2rem', color: 'red' }}>
-        <h1>Error cargando curso</h1>
-        <pre style={{ fontSize: '0.8rem', whiteSpace: 'pre-wrap' }}>{String(err)}</pre>
-      </div>
+      <header className="page-hero">
+        <h1 className="page-hero__title">No se pudo cargar el curso</h1>
+        <p className="page-hero__lead">Vuelve a intentarlo en unos minutos.</p>
+      </header>
     );
   }
 

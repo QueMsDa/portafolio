@@ -10,6 +10,7 @@ interface Props {
 export default function UnitNav({ secciones, panels }: Props) {
   const [activeIdx, setActiveIdx] = useState(0);
   const active = secciones[activeIdx];
+  if (!active) return <p>Este curso todavía no tiene contenido.</p>;
 
   return (
     <>

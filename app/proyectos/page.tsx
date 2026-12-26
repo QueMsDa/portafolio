@@ -1,12 +1,17 @@
 import type { Metadata } from 'next';
 import { getProyectos } from '@/lib/db';
+import { PROYECTOS } from '@/lib/seed-data';
 
 export const metadata: Metadata = { title: 'Proyectos' };
 
 export const dynamic = 'force-dynamic';
 
 export default async function Proyectos() {
-  const proyectos = await getProyectos();
+  // Si la base no responde, se muestran las fichas que vienen en el código.
+  const proyectos = await getProyectos().catch(err => {
+    console.error('[Proyectos]', err);
+    return PROYECTOS.map(p => ({ ...p, id: p.numero }));
+  });
 
   return (
     <>
