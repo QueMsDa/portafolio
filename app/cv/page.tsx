@@ -56,7 +56,7 @@ const FORMACION = [
 const EXPERIENCIA = [
   { titulo: 'Practicante preprofesional (Servicio Social Universitario)', org: 'Municipalidad Distrital de San Sebastián — Gerencia de Gestión del Medio Ambiente, Programa Municipal EDUCCA', periodo: 'ago. 2026 — dic. 2026', desc: 'Capacitación a Promotores Ambientales Escolares, brigadieres y docentes. Implementación de biohuertos y jardines verticales. Sensibilización y acopio de aceite vegetal usado, RAEE y aserrín. Recuperación de puntos críticos de residuos sólidos y ejecución del Ecocine Ambiental.' },
   { titulo: 'Desarrollador Web Full-Stack', org: 'Proyectos personales', periodo: '2023 — presente', desc: 'Diseño y desarrollo de aplicaciones web con Next.js, TypeScript, Vercel Postgres y Vercel Blob.' },
-  { titulo: 'Emprendedor', org: 'Autoempleo', periodo: '2021 — 2023', desc: 'Gestión de emprendimiento de servicios. Desarrollo de habilidades comerciales, logísticas y de atención al cliente.' },
+  { titulo: 'Trabajo independiente', org: 'Planos de plantaciones y tienda en línea', periodo: '2024 — presente', desc: 'Elaboración en QGIS de planos de plantaciones para sus dueños, que los presentaban a SERFOR. Gestión de una tienda en línea propia.' },
   { titulo: 'Bartender', org: 'Hostelería — Cusco', periodo: '2022 — 2024', desc: 'Servicio en bares de la ciudad del Cusco. Trabajo en equipo en entornos de alta demanda.' },
   { titulo: 'Masajista Terapéutico', org: 'Autoempleo — Argentina', periodo: '2021 — 2022', desc: 'Atención personalizada a clientes. Técnicas de masaje terapéutico y deportivo.' },
 ];
