@@ -66,7 +66,7 @@ const COMPETENCIAS = [
   { titulo: 'Modelamiento Ambiental', items: 'HEC-HMS, modelado hidrológico, dispersión gaussiana' },
   { titulo: 'Educación Ambiental', items: 'Talleres escolares, campañas de sensibilización, gestión de residuos sólidos' },
   { titulo: 'Desarrollo Web', items: 'Next.js, React, TypeScript, SQL, Vercel, Git' },
-  { titulo: 'Idiomas', items: 'Español (nativo) · Inglés (básico)' },
+  { titulo: 'Idiomas', items: 'Español (nativo) · Inglés (básico) · Francés (básico)' },
 ];
 
 export default function CV() {
@@ -120,7 +120,7 @@ export default function CV() {
             HEC-HMS y cartografía ambiental con ArcGIS y QGIS. Con experiencia práctica en educación ambiental y
             gestión de residuos sólidos en el Programa Municipal EDUCCA de San Sebastián. Desarrollador web full-stack con experiencia en Next.js,
             TypeScript y bases de datos SQL. Capacidad para integrar análisis ambiental con herramientas digitales
-            para la toma de decisiones sostenibles. Español nativo e inglés básico, con experiencia de trabajo en
+            para la toma de decisiones sostenibles. Español nativo, inglés y francés básicos, con experiencia de trabajo en
             Argentina y Perú.
           </p>
         </div>
