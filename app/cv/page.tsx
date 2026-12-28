@@ -48,7 +48,7 @@ const EVIDENCIAS: LbItem[] = [
 ];
 
 const FORMACION = [
-  { titulo: 'Universidad Andina del Cusco (UAC)', grado: 'Ingeniería Ambiental', periodo: '2021 — presente', nota: 'Cusco, Perú' },
+  { titulo: 'Universidad Andina del Cusco (UAC)', grado: 'Ingeniería Ambiental', periodo: '2022 — presente', nota: 'Cusco, Perú' },
   { titulo: 'Universidad de Buenos Aires (UBA)', grado: 'Psicología', periodo: '2019 — 2020', nota: 'Buenos Aires, Argentina' },
   { titulo: 'Universidad Nacional de Lomas de Zamora (UNLZ)', grado: 'Administración de Empresas', periodo: '2018 — 2019', nota: 'Buenos Aires, Argentina' },
 ];
@@ -57,8 +57,8 @@ const EXPERIENCIA = [
   { titulo: 'Practicante preprofesional (Servicio Social Universitario)', org: 'Municipalidad Distrital de San Sebastián — Gerencia de Gestión del Medio Ambiente, Programa Municipal EDUCCA', periodo: 'ago. 2026 — dic. 2026', desc: 'Capacitación a Promotores Ambientales Escolares, brigadieres y docentes. Implementación de biohuertos y jardines verticales. Sensibilización y acopio de aceite vegetal usado, RAEE y aserrín. Recuperación de puntos críticos de residuos sólidos y ejecución del Ecocine Ambiental.' },
   { titulo: 'Desarrollador Web Full-Stack', org: 'Proyectos personales', periodo: '2023 — presente', desc: 'Diseño y desarrollo de aplicaciones web con Next.js, TypeScript, Vercel Postgres y Vercel Blob.' },
   { titulo: 'Emprendedor', org: 'Autoempleo', periodo: '2021 — 2023', desc: 'Gestión de emprendimiento de servicios. Desarrollo de habilidades comerciales, logísticas y de atención al cliente.' },
-  { titulo: 'Bartender', org: 'Hostelería — Cusco', periodo: '2021 — 2022', desc: 'Servicio en bares de la ciudad del Cusco. Trabajo en equipo en entornos de alta demanda.' },
-  { titulo: 'Masajista Terapéutico', org: 'Autoempleo — Argentina', periodo: '2019 — 2021', desc: 'Atención personalizada a clientes. Técnicas de masaje terapéutico y deportivo.' },
+  { titulo: 'Bartender', org: 'Hostelería — Cusco', periodo: '2022 — 2024', desc: 'Servicio en bares de la ciudad del Cusco. Trabajo en equipo en entornos de alta demanda.' },
+  { titulo: 'Masajista Terapéutico', org: 'Autoempleo — Argentina', periodo: '2021 — 2022', desc: 'Atención personalizada a clientes. Técnicas de masaje terapéutico y deportivo.' },
 ];
 
 const COMPETENCIAS = [
@@ -66,7 +66,7 @@ const COMPETENCIAS = [
   { titulo: 'Modelamiento Ambiental', items: 'HEC-HMS, modelado hidrológico, dispersión gaussiana' },
   { titulo: 'Educación Ambiental', items: 'Talleres escolares, campañas de sensibilización, gestión de residuos sólidos' },
   { titulo: 'Desarrollo Web', items: 'Next.js, React, TypeScript, SQL, Vercel, Git' },
-  { titulo: 'Idiomas', items: 'Español (nativo) · Inglés (intermedio-avanzado)' },
+  { titulo: 'Idiomas', items: 'Español (nativo) · Inglés (básico)' },
 ];
 
 export default function CV() {
@@ -120,7 +120,7 @@ export default function CV() {
             HEC-HMS y cartografía ambiental con ArcGIS y QGIS. Con experiencia práctica en educación ambiental y
             gestión de residuos sólidos en el Programa Municipal EDUCCA de San Sebastián. Desarrollador web full-stack con experiencia en Next.js,
             TypeScript y bases de datos SQL. Capacidad para integrar análisis ambiental con herramientas digitales
-            para la toma de decisiones sostenibles. Bilingüe (español-inglés), con experiencia de trabajo en
+            para la toma de decisiones sostenibles. Español nativo e inglés básico, con experiencia de trabajo en
             Argentina y Perú.
           </p>
         </div>
