@@ -5,7 +5,13 @@ export const metadata: Metadata = { title: 'Curriculum Vitae' };
 
 const P = '/assets/certificados';
 
+const CERTS_PRACTICAS: LbItem[] = [
+  { src: `${P}/Practicas preprofesionales EDUCCA - Municipalidad de San Sebastian 2026.pdf`, title: 'Prácticas preprofesionales — EDUCCA San Sebastián (360 h, 2026)', type: 'pdf' },
+  { src: `${P}/Mencion honrosa concurso Sion 2026.pdf`, title: 'Mención honrosa en equipo — Concurso de Diseño Arquitectónico Centro Sion (2026)', type: 'pdf' },
+];
+
 const CERTS_UAC: LbItem[] = [
+  { src: `${P}/II Foro Nacional de Seguridad Hidrica 2026 - UAC.pdf`, title: 'II Foro Nacional de Seguridad Hídrica (10 h, 2026)', type: 'pdf' },
   { src: `${P}/GARCIA PALOMINO KARSTEN GUILLERMO.pdf`,                                       title: 'Certificado UAC — Karsten G. P.',                    type: 'pdf' },
   { src: `${P}/GARCIA PALOMINO KARSTEN GUILLERMO (1).pdf`,                                   title: 'Certificado UAC (2)',                                 type: 'pdf' },
   { src: `${P}/GARCIA PALOMINO , KARSTEN GUILLERMO (1).pdf`,                                 title: 'Certificado UAC (3)',                                 type: 'pdf' },
@@ -25,6 +31,11 @@ const CERTS_ORACLE: LbItem[] = [
   { src: `${P}/certificado de git.pdf`,                                                        title: 'Git y GitHub — Alura', type: 'pdf' },
   { src: `${P}/Karsten Guillermo Garcia Palomino - Programa -.pdf`,                           title: 'Formación Front End — Oracle ONE (307 h)', type: 'pdf' },
   { src: `${P}/certificado de amigo secreto.pdf`,                                              title: 'JavaScript: Amigo Secreto — Alura', type: 'pdf' },
+  { src: `${P}/Alura - Modelado de datos con Python.pdf`, title: 'Formación Modelado de datos con Python — Oracle ONE (40 h)', type: 'pdf' },
+  { src: `${P}/Alura - Principiante en programacion.pdf`, title: 'Formación Principiante en programación — Oracle ONE (70 h)', type: 'pdf' },
+  { src: `${P}/Alura - Logica de programacion con JavaScript.pdf`, title: 'Formación Lógica de programación con JavaScript — Alura (24 h)', type: 'pdf' },
+  { src: `${P}/Alura - Emprendimiento y agilidad.pdf`, title: 'Formación Emprendimiento, agilidad y protagonismo profesional — Oracle ONE (33 h)', type: 'pdf' },
+  { src: `${P}/Alura - Desarrollo personal.pdf`, title: 'Formación Desarrollo personal — Oracle ONE (35 h)', type: 'pdf' },
 ];
 
 const EVIDENCIAS: LbItem[] = [
@@ -135,6 +146,12 @@ export default function CV() {
               <div className="cv-item__sub" style={{ marginTop: '.25rem' }}>{e.desc}</div>
             </div>
           ))}
+        </div>
+
+        {/* Prácticas y reconocimientos */}
+        <div className="cv-section">
+          <h3 className="cv-section__title">Prácticas y reconocimientos</h3>
+          <Lightbox items={CERTS_PRACTICAS} />
         </div>
 
         {/* Certificaciones UAC */}
