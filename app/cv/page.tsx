@@ -7,6 +7,8 @@ const P = '/assets/certificados';
 
 const CERTS_PRACTICAS: LbItem[] = [
   { src: `${P}/Practicas preprofesionales EDUCCA - Municipalidad de San Sebastian 2026.pdf`, title: 'Prácticas preprofesionales — EDUCCA San Sebastián (360 h, 2026)', type: 'pdf' },
+  { src: `${P}/Constancia de practicas EDUCCA - Municipalidad de San Sebastian 2026.pdf`, title: 'Constancia de prácticas con funciones — EDUCCA San Sebastián (2026)', type: 'pdf' },
+  { src: `${P}/Reconocimiento Promotor Ambiental Juvenil - Municipalidad de San Sebastian 2026.pdf`, title: 'Reconocimiento — Promotor Ambiental Juvenil, Municipalidad de San Sebastián (2026)', type: 'pdf' },
   { src: `${P}/Reconocimiento Centro Federado Ingenieria Ambiental 2024 - UAC.pdf`, title: 'Reconocimiento UAC — Director de Defensa, Reclamos e Innovaciones, Centro Federado de Ingeniería Ambiental (2024)', type: 'pdf' },
   { src: `${P}/Mencion honrosa concurso Sion 2026.pdf`, title: 'Mención honrosa en equipo — Concurso de Diseño Arquitectónico Centro Sion (2026)', type: 'pdf' },
 ];
