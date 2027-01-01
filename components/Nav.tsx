@@ -7,6 +7,7 @@ const LINKS = [
   { href: '/', label: 'Inicio' },
   { href: '/sobre-mi', label: 'Sobre mí' },
   { href: '/proyectos', label: 'Proyectos' },
+  { href: '/extracurriculares', label: 'Extracurriculares' },
   { href: '/cv', label: 'CV' },
   { href: '/contacto', label: 'Contacto' },
 ];

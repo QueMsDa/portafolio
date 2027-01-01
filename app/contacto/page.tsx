@@ -42,26 +42,26 @@ export default function Contacto() {
           <ul className="contact-links-list">
             <li>
               <a href="https://github.com/QueMsDa" target="_blank" rel="noopener noreferrer">
-                ⌥ GitHub — QueMsDa
+                GitHub — QueMsDa
               </a>
             </li>
             <li>
               <a href="https://www.linkedin.com/in/karsten-guillermo2000" target="_blank" rel="noopener noreferrer">
-                ◈ LinkedIn — karsten-guillermo2000
+                LinkedIn — karsten-guillermo2000
               </a>
             </li>
             <li>
               <a href="https://www.twitch.tv/karstengp" target="_blank" rel="noopener noreferrer">
-                ▶ Twitch — karstengp
+                Twitch — karstengp
               </a>
             </li>
             <li>
               <a href="mailto:karstenpalomino@gmail.com">
-                ✉ karstenpalomino@gmail.com
+                karstenpalomino@gmail.com
               </a>
             </li>
             <li>
-              <Link href="/cv">◎ Curriculum Vitae</Link>
+              <Link href="/cv">Curriculum Vitae</Link>
             </li>
           </ul>
         </div>

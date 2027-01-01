@@ -31,12 +31,12 @@ export default async function Proyectos() {
               <div className="card__links">
                 {p.url_vercel && (
                   <a className="card__link" href={p.url_vercel} target="_blank" rel="noopener noreferrer">
-                    ◈ Ver app
+                    Ver app
                   </a>
                 )}
                 {p.url_github && (
                   <a className="card__link" href={p.url_github} target="_blank" rel="noopener noreferrer">
-                    ⌥ Código
+                    Código
                   </a>
                 )}
               </div>

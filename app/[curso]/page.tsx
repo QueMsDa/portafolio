@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getCurso } from '@/lib/db';
+import PhotoGrid from '@/components/PhotoGrid';
+import { FOTO_CURSO } from '@/lib/fotos';
 import UnitNav from '@/components/UnitNav';
 import type { Seccion, Tema } from '@/lib/db';
 
@@ -81,6 +83,7 @@ export default async function CursoPage({ params }: Props) {
       </header>
 
       <section className="section">
+        {FOTO_CURSO[slug] && <div className="course-photo"><PhotoGrid fotos={[FOTO_CURSO[slug]]} /></div>}
         {curso.tiene_unidades ? (
           <UnitNav
             secciones={secciones}

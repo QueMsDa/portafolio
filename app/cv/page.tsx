@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import PhotoGrid from '@/components/PhotoGrid';
+import { FOTOS } from '@/lib/fotos';
 import Lightbox, { type LbItem } from '@/components/Lightbox';
 
 export const metadata: Metadata = { title: 'Curriculum Vitae' };
@@ -15,14 +17,14 @@ const CERTS_PRACTICAS: LbItem[] = [
 
 const CERTS_UAC: LbItem[] = [
   { src: `${P}/II Foro Nacional de Seguridad Hidrica 2026 - UAC.pdf`, title: 'II Foro Nacional de Seguridad Hídrica (10 h, 2026)', type: 'pdf' },
-  { src: `${P}/GARCIA PALOMINO KARSTEN GUILLERMO.pdf`,                                       title: 'Certificado UAC — Karsten G. P.',                    type: 'pdf' },
-  { src: `${P}/GARCIA PALOMINO KARSTEN GUILLERMO (1).pdf`,                                   title: 'Certificado UAC (2)',                                 type: 'pdf' },
-  { src: `${P}/GARCIA PALOMINO , KARSTEN GUILLERMO (1).pdf`,                                 title: 'Certificado UAC (3)',                                 type: 'pdf' },
+  { src: `${P}/GARCIA PALOMINO KARSTEN GUILLERMO.pdf`,                                       title: 'Taller Estimación de Gases de Efecto Invernadero (3.5 h, 2024)',                    type: 'pdf' },
+  { src: `${P}/GARCIA PALOMINO KARSTEN GUILLERMO (1).pdf`,                                   title: 'Seminario Investigación Científica y Humanística (7 h, 2024)',                                 type: 'pdf' },
+  { src: `${P}/GARCIA PALOMINO , KARSTEN GUILLERMO (1).pdf`,                                 title: 'I Foro Nacional por la Semana Mundial del Agua (5 h, 2025)',                                 type: 'pdf' },
   { src: `${P}/022200142i[R][R].pdf`,                                                         title: 'Constancia — Cód. 022200142i',                        type: 'pdf' },
-  { src: `${P}/Certif.- III Encuentro defensores univ (1148)-1070-022200142I-KARSTEN GUILLERMO GARCIA PALOMINO.pdf`, title: 'Cert. III Encuentro Defensores Univ.', type: 'pdf' },
-  { src: `${P}/Certif.- Metod. procesamiento datos (60)-26.pdf`,                             title: 'Cert. Metodología Procesamiento de Datos',           type: 'pdf' },
-  { src: `${P}/Certif.- Sem. Int. Invest. Cientif. RyP (466)-235.pdf`,                      title: 'Cert. Sem. Investigación Científica',                type: 'pdf' },
-  { src: `${P}/Certif.- Socialización exp invest (599)-276.pdf`,                             title: 'Cert. Socialización Experiencias de Investigación',  type: 'pdf' },
+  { src: `${P}/Certif.- III Encuentro defensores univ (1148)-1070-022200142I-KARSTEN GUILLERMO GARCIA PALOMINO.pdf`, title: 'III Encuentro de Defensores Universitarios (36 h, 2025)', type: 'pdf' },
+  { src: `${P}/Certif.- Metod. procesamiento datos (60)-26.pdf`,                             title: 'Taller Metodologías para el Procesamiento de Datos (5 h, 2024)',           type: 'pdf' },
+  { src: `${P}/Certif.- Sem. Int. Invest. Cientif. RyP (466)-235.pdf`,                      title: 'Seminario Internacional Investigación Científica (10 h, 2024)',                type: 'pdf' },
+  { src: `${P}/Certif.- Socialización exp invest (599)-276.pdf`,                             title: 'III Taller Socialización de Experiencias de Investigación (14 h, 2024)',  type: 'pdf' },
 ];
 
 const CERTS_ORACLE: LbItem[] = [
@@ -91,8 +93,6 @@ export default function CV() {
             <a href="https://www.linkedin.com/in/karsten-guillermo2000" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             {' · '}
             <a href="https://www.twitch.tv/karstengp" target="_blank" rel="noopener noreferrer">Twitch</a>
-            {' · '}
-            <a href="https://www.credly.com/" target="_blank" rel="noopener noreferrer">Credly</a>
           </p>
         </div>
 
@@ -100,7 +100,7 @@ export default function CV() {
         <div className="data-row" style={{ borderRadius: 8, marginBottom: '2rem' }}>
           <div className="data-row__inner">
             {[
-              { value: '21', label: 'Certificaciones' },
+              { value: String(CERTS_UAC.length + CERTS_ORACLE.length), label: 'Certificaciones' },
               { value: '307h', label: 'Oracle ONE' },
               { value: '3', label: 'Universidades' },
               { value: 'ARG·PER', label: 'Países' },
@@ -151,9 +151,22 @@ export default function CV() {
           ))}
         </div>
 
+        {/* Actividades extracurriculares */}
+        <div className="cv-section">
+          <h3 className="cv-section__title">Actividades extracurriculares</h3>
+          <p style={{ color: 'var(--quill)', marginBottom: '1rem' }}>
+            Danza, seminarios, foros y voluntariado en la UAC entre 2024 y 2026.{' '}
+            <a href="/extracurriculares">Ver detalle e informe</a>
+          </p>
+          <PhotoGrid fotos={[FOTOS.saqsa, FOTOS.ecotrueque, FOTOS.foro]} />
+        </div>
+
         {/* Prácticas y reconocimientos */}
         <div className="cv-section">
           <h3 className="cv-section__title">Prácticas y reconocimientos</h3>
+          <div style={{ marginBottom: '1.25rem' }}>
+            <PhotoGrid fotos={[FOTOS.charla, FOTOS.aceite, FOTOS.oficina]} />
+          </div>
           <Lightbox items={CERTS_PRACTICAS} />
         </div>
 

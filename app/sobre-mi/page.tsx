@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
+import PhotoGrid from '@/components/PhotoGrid';
+import { FOTOS } from '@/lib/fotos';
 
 export const metadata: Metadata = { title: 'Sobre mí' };
 
@@ -19,22 +21,18 @@ const CURSOS = [
   { href: '/diseno-plantas',      nombre: 'Diseño de Plantas' },
 ];
 
-const GALLERY = [
-  { src: '/assets/yo de viaje .jpg',         alt: 'Karsten de viaje' },
-  { src: '/assets/disparando.jpg',           alt: 'Karsten en práctica' },
-  { src: '/assets/topografia-2024.jpg',      alt: 'Karsten en una práctica de topografía' },
-  { src: '/assets/reciclaton-uac-2024.jpg',  alt: 'Karsten en una campaña de reciclaje en la UAC' },
-  { src: '/assets/exposicion-2026.jpg',      alt: 'Karsten exponiendo en clase' },
-  { src: '/assets/educca-oficina-2026.jpg',  alt: 'Karsten durante sus prácticas en EDUCCA' },
-  { src: '/assets/campo-1.jpg',              alt: 'Karsten en trabajo de campo con megáfono' },
-  { src: '/assets/campo-2.jpg',              alt: 'Karsten en trabajo de campo en San Sebastián' },
+const GALERIA = [
+  FOTOS.charla, FOTOS.rio, FOTOS.cica, FOTOS.glaciar, FOTOS.laboratorio, FOTOS.saqsa,
+  { src: '/assets/topografia-2024.jpg',     alt: 'Karsten en una práctica de topografía',          pie: 'Práctica de topografía, 2024' },
+  { src: '/assets/reciclaton-uac-2024.jpg', alt: 'Karsten en una campaña de reciclaje en la UAC', pie: 'Campaña de reciclaje en la UAC, 2024' },
+  { src: '/assets/campo-1.jpg',             alt: 'Karsten en trabajo de campo con megáfono',      pie: 'Sensibilización en San Sebastián, 2026' },
 ];
 
 export default function SobreMi() {
   return (
     <>
       <header className="page-hero">
-        <p className="page-hero__eyebrow">Portafolio · UAC </p>
+        <p className="page-hero__eyebrow">Ingeniería Ambiental · UAC</p>
         <h1 className="page-hero__title">Sobre mí</h1>
         <p className="page-hero__lead">Estudiante de Ingeniería Ambiental, desarrollador web y curioso permanente.</p>
       </header>
@@ -98,13 +96,9 @@ export default function SobreMi() {
 
           <div className="section-head">
             <p className="section-head__label">Galería</p>
-            <h2 className="section-head__title" style={{ fontSize: '1.4rem' }}>Fotos</h2>
+            <h2 className="section-head__title" style={{ fontSize: '1.4rem' }}>En campo, en clase y en la comunidad</h2>
           </div>
-          <div className="gallery-grid">
-            {GALLERY.map(g => (
-              <Image key={g.src} src={g.src} alt={g.alt} width={300} height={300} />
-            ))}
-          </div>
+          <PhotoGrid fotos={GALERIA} />
         </div>
       </div>
     </>
