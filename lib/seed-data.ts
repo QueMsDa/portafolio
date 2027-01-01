@@ -1,13 +1,13 @@
 export const PROYECTOS = [
   {
     numero: 1, titulo: 'Calculadora de Promedio',
-    descripcion: 'Herramienta web para el cálculo de promedio ponderado de notas académicas. Permite ingresar calificaciones con distintos pesos y obtener el promedio final de forma inmediata. Desarrollada con HTML, CSS y JavaScript puro.',
+    descripcion: 'Calculadora de promedio ponderado por curso y por semestre según los créditos. Muestra el resultado mientras escribes y te dice qué nota necesitas en lo que falta para aprobar. Guarda tus cursos en el navegador.',
     tech_label: 'Proyecto 1 · JavaScript',
     url_vercel: 'https://calculadora-promedio.vercel.app', url_github: 'https://github.com/QueMsDa/calculadora-promedio',
   },
   {
     numero: 2, titulo: 'Convertidor de Temperatura',
-    descripcion: 'Aplicación web para convertir entre unidades de temperatura: Celsius, Fahrenheit y Kelvin. Interfaz limpia y cálculo instantáneo. Útil para ejercicios de termodinámica y balance de energía en ingeniería ambiental.',
+    descripcion: 'Convierte entre Celsius, Fahrenheit, Kelvin y Rankine escribiendo en cualquiera de las cuatro. Distingue temperaturas de diferencias de temperatura, útil en balances de energía, y calcula a cuánto hierve el agua según la altitud.',
     tech_label: 'Proyecto 2 · JavaScript',
     url_vercel: 'https://convertidor-temperatura-chi.vercel.app', url_github: 'https://github.com/QueMsDa/convertidor-temperatura',
   },
@@ -19,20 +19,20 @@ export const PROYECTOS = [
   },
   {
     numero: 4, titulo: 'MusicHome — Música en Google Home',
-    descripcion: 'App web + servicio Windows para subir música personal a la nube y transmitirla a un Google Home sin necesitar Spotify. Lee metadatos ID3 automáticamente, controla el volumen en tiempo real y persiste la cola entre reinicios. Integración con IFTTT para comandos de voz.',
+    descripcion: 'Biblioteca de música personal en la nube que suena en el navegador o en un Google Home, sin Spotify. Tiene cola, favoritas y búsqueda, lee los datos de cada archivo y se maneja desde el celular. Incluye una demostración abierta.',
     tech_label: 'Proyecto 4 · Next.js · TypeScript · Redis',
-    url_vercel: 'https://music-home-beta.vercel.app', url_github: 'https://github.com/QueMsDa/music-home',
+    url_vercel: 'https://music-home-beta.vercel.app/?demo', url_github: 'https://github.com/QueMsDa/music-home',
   },
   {
     numero: 5, titulo: 'Mis Mapas — Dispersión de Contaminantes',
-    descripcion: 'App web full-stack para registrar y visualizar la dispersión de contaminantes atmosféricos (PM2.5 y PM10) usando el modelo de pluma gaussiana de Pfeiffer. Hacé clic en el mapa para fijar el punto de emisión, ingresá las mediciones y el heatmap se actualiza en tiempo real con los datos de todos los registros. Usa Vercel Postgres (SQL) para el historial persistente.',
-    tech_label: 'Proyecto 5 · Next.js · TypeScript · SQL · Leaflet',
+    descripcion: 'Simula cómo se dispersa el material particulado de una fuente con el modelo de pluma gaussiana de Pasquill-Gifford. Usa el viento del momento, dibuja las concentraciones sobre el mapa y las compara con los estándares de calidad del aire del Perú.',
+    tech_label: 'Proyecto 5 · Next.js · TypeScript · Leaflet · SQL',
     url_vercel: 'https://mis-mapas.vercel.app', url_github: 'https://github.com/QueMsDa/mis-mapas',
   },
   {
     numero: 6, titulo: 'CromaLab — Análisis de Cromatogramas',
-    descripcion: 'App web full-stack para analizar cromatogramas de papel de Pfeiffer. Subí una foto del cromatograma de suelo y el sistema divide la imagen en zonas radiales, interpreta los colores (materia orgánica, actividad biológica, minerales) y genera un diagnóstico con puntaje y recomendaciones. Usa Vercel Postgres (SQL) para el historial y Vercel Blob para las imágenes. Sin IA externa.',
-    tech_label: 'Proyecto 6 · Next.js · TypeScript · SQL · Sharp',
+    descripcion: 'Lee cromatogramas de suelo de Pfeiffer por sus zonas de color y da una estimación orientativa con recomendaciones. La foto se analiza en el propio equipo, sin subirla, y el círculo de análisis se ajusta a mano.',
+    tech_label: 'Proyecto 6 · Next.js · TypeScript · Canvas',
     url_vercel: 'https://cromalab-indol.vercel.app', url_github: 'https://github.com/QueMsDa/cromas-analisis',
   },
   {
